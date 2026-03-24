@@ -32,7 +32,7 @@ func TestCleanInput(t *testing.T) {
 			word := actual[i]
 			expectedWord := c.expected[i]
 			if word != expectedWord {
-				t.Errorf("Expected %c , got %c", expectedWord, word)
+				t.Errorf("Expected %s , got %s", expectedWord, word)
 				t.Fail()
 			}
 		}

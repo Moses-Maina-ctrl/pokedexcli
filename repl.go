@@ -1,5 +1,7 @@
 package main
 
-func cleanInput(text string) []string {
+import "strings"
 
+func cleanInput(text string) []string {
+	return strings.Fields(text)
 }
