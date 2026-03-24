@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"testing"
 )
 
@@ -24,9 +23,18 @@ func TestCleanInput(t *testing.T) {
 	//
 	for _, c := range cases {
 		actual := cleanInput(c.input)
+		if len(actual) != len(c.expected) {
+			t.Errorf("Expected %d, got %d", len(actual), len(c.expected))
+			t.Fail()
+		}
+
 		for i := range actual {
 			word := actual[i]
 			expectedWord := c.expected[i]
+			if word != expectedWord {
+				t.Errorf("Expected %c , got %c", expectedWord, word)
+				t.Fail()
+			}
 		}
 	}
 }
